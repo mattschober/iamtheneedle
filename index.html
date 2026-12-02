@@ -639,13 +639,47 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
            parsers read every word; human eyes only see the gloss.
            ------------------------------------------------------------------ */
         .gloss {
+            /* Ragged bottom edge, as if the sheet were torn away by hand.
+               Irregular depths and spacing so it reads as paper, not a saw. */
+            --tear: polygon(
+                0 0, 100% 0,
+                100.0% calc(100% - 14px), 99.66% calc(100% - 6px), 98.37% calc(100% - 4px), 95.36% calc(100% - 3px),
+                94.59% calc(100% - 3px), 94.05% calc(100% - 9px), 93.65% calc(100% - 11px), 93.39% calc(100% - 12px),
+                92.32% calc(100% - 12px), 91.68% calc(100% - 7px), 91.3% calc(100% - 14px), 90.84% calc(100% - 11px),
+                89.84% calc(100% - 15px), 89.09% calc(100% - 14px), 88.77% calc(100% - 14px), 87.63% calc(100% - 19px),
+                86.41% calc(100% - 23px), 84.2% calc(100% - 21px), 83.21% calc(100% - 18px), 80.96% calc(100% - 21px),
+                78.31% calc(100% - 15px), 77.89% calc(100% - 17px), 76.78% calc(100% - 13px), 73.83% calc(100% - 24px),
+                72.83% calc(100% - 17px), 72.26% calc(100% - 18px), 71.84% calc(100% - 19px), 71.17% calc(100% - 4px),
+                68.88% calc(100% - 5px), 67.48% calc(100% - 8px), 66.33% calc(100% - 6px), 66.02% calc(100% - 3px),
+                65.74% calc(100% - 3px), 63.94% calc(100% - 6px), 63.57% calc(100% - 3px), 62.23% calc(100% - 5px),
+                60.58% calc(100% - 3px), 58.78% calc(100% - 3px), 57.49% calc(100% - 3px), 57.16% calc(100% - 3px),
+                55.58% calc(100% - 3px), 54.19% calc(100% - 9px), 51.61% calc(100% - 6px), 50.69% calc(100% - 5px),
+                47.05% calc(100% - 9px), 45.34% calc(100% - 21px), 44.79% calc(100% - 27px), 43.49% calc(100% - 21px),
+                41.95% calc(100% - 23px), 41.31% calc(100% - 21px), 40.91% calc(100% - 26px), 40.58% calc(100% - 26px),
+                40.05% calc(100% - 23px), 39.45% calc(100% - 23px), 39.07% calc(100% - 16px), 38.52% calc(100% - 15px),
+                37.03% calc(100% - 23px), 36.76% calc(100% - 27px), 36.47% calc(100% - 27px), 35.17% calc(100% - 27px),
+                31.15% calc(100% - 27px), 29.99% calc(100% - 19px), 29.13% calc(100% - 22px), 28.74% calc(100% - 27px),
+                25.41% calc(100% - 27px), 24.31% calc(100% - 27px), 22.86% calc(100% - 26px), 22.36% calc(100% - 23px),
+                21.01% calc(100% - 22px), 20.38% calc(100% - 25px), 18.82% calc(100% - 27px), 17.33% calc(100% - 27px),
+                16.23% calc(100% - 27px), 15.65% calc(100% - 27px), 13.97% calc(100% - 24px), 12.26% calc(100% - 26px),
+                8.47% calc(100% - 26px), 7.21% calc(100% - 27px), 6.12% calc(100% - 26px), 4.98% calc(100% - 20px),
+                4.31% calc(100% - 21px), 2.86% calc(100% - 21px), 2.52% calc(100% - 25px), 1.74% calc(100% - 24px),
+                1.43% calc(100% - 20px), 1.11% calc(100% - 22px), 0 calc(100% - 18px)
+            );
             position: fixed;
-            inset: 0;
+            /* The sheet runs past the top of the screen so the drop below
+               never uncovers the page while it is in flight. */
+            inset: -16vh 0 0 0;
+            padding-top: 16vh;
             z-index: 2147483647;
             overflow: hidden;
             display: flex;
             align-items: center;
             justify-content: center;
+            clip-path: var(--tear);
+            filter: drop-shadow(0 1px 0 rgba(255,255,255,0.95)) drop-shadow(0 3px 5px rgba(26,30,40,0.16));
+            transform-origin: 50% 100%;
+            animation: gloss-drop 1.6s cubic-bezier(0.33, 0, 0.2, 1) 1 both;
             background:
                 linear-gradient(155deg, rgba(255,255,255,0.78) 0%, rgba(255,255,255,0.32) 38%, rgba(255,255,255,0.12) 52%, rgba(255,255,255,0.40) 70%, rgba(255,255,255,0.82) 100%),
                 rgba(236, 238, 242, 0.55);
@@ -671,6 +705,16 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
             animation: gloss-sheen 9s ease-in-out infinite;
             pointer-events: none;
         }
+        .gloss::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            height: 44px;
+            background: linear-gradient(to bottom, rgba(255,255,255,0) 0%, rgba(214,219,228,0.35) 45%, rgba(255,255,255,0.75) 80%, rgba(255,255,255,1) 100%);
+            pointer-events: none;
+        }
         .gloss-mark {
             position: relative;
             font-family: 'Times New Roman', Times, serif;
@@ -686,8 +730,21 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
             0%, 15% { left: -60%; }
             65%, 100% { left: 130%; }
         }
+        /* First view: the sheet falls, its torn edge strikes the bottom of
+           the window, and it rebounds back up into place. */
+        @keyframes gloss-drop {
+            0%   { transform: translateY(0) scaleY(1); animation-timing-function: cubic-bezier(0.45, 0, 0.9, 0.55); }
+            26%  { transform: translateY(10vh) scaleY(1); animation-timing-function: cubic-bezier(0.3, 0, 0.5, 1); }
+            32%  { transform: translateY(10vh) scaleY(0.982); animation-timing-function: cubic-bezier(0.2, 0.6, 0.35, 1); }
+            58%  { transform: translateY(-3.4vh) scaleY(1.008); animation-timing-function: cubic-bezier(0.5, 0, 0.6, 1); }
+            74%  { transform: translateY(1.9vh) scaleY(0.996); animation-timing-function: cubic-bezier(0.3, 0, 0.5, 1); }
+            86%  { transform: translateY(-0.8vh) scaleY(1); animation-timing-function: cubic-bezier(0.5, 0, 0.5, 1); }
+            94%  { transform: translateY(0.3vh) scaleY(1); }
+            100% { transform: translateY(0) scaleY(1); }
+        }
         @media (prefers-reduced-motion: reduce) {
             .gloss::before { animation: none; display: none; }
+            .gloss { animation: none; }
         }
     </style>
 </head>
