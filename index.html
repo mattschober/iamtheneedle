@@ -632,6 +632,63 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         .np-download { margin: 18px 0; padding: 14px 16px; border: 1px solid var(--txt); }
         .np-download p { margin-top: 8px; font-size: 0.92rem; color: var(--muted); }
         .np-dl-main { display: inline-block; font-weight: 700; padding: 8px 14px; background: var(--txt); color: var(--bg) !important; text-decoration: none; }
+
+        /* ------------------------------------------------------------------
+           Gloss cover. A fixed pane of frosted glass over the whole page.
+           The text underneath is untouched in the HTML, so crawlers and
+           parsers read every word; human eyes only see the gloss.
+           ------------------------------------------------------------------ */
+        .gloss {
+            position: fixed;
+            inset: 0;
+            z-index: 2147483647;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background:
+                linear-gradient(155deg, rgba(255,255,255,0.78) 0%, rgba(255,255,255,0.32) 38%, rgba(255,255,255,0.12) 52%, rgba(255,255,255,0.40) 70%, rgba(255,255,255,0.82) 100%),
+                rgba(236, 238, 242, 0.55);
+            -webkit-backdrop-filter: blur(22px) saturate(160%) brightness(1.05);
+            backdrop-filter: blur(22px) saturate(160%) brightness(1.05);
+            box-shadow: inset 0 1px 0 rgba(255,255,255,0.9), inset 0 0 120px rgba(255,255,255,0.35);
+            -webkit-user-select: none;
+            user-select: none;
+        }
+        /* Browsers without backdrop-filter get an opaque glaze instead. */
+        @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+            .gloss { background: linear-gradient(155deg, #fdfdfe 0%, #e9ecf1 50%, #fbfbfc 100%); }
+        }
+        .gloss::before {
+            content: "";
+            position: absolute;
+            top: -50%;
+            left: -60%;
+            width: 45%;
+            height: 200%;
+            background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.65) 50%, rgba(255,255,255,0) 100%);
+            transform: rotate(18deg);
+            animation: gloss-sheen 9s ease-in-out infinite;
+            pointer-events: none;
+        }
+        .gloss-mark {
+            position: relative;
+            font-family: 'Times New Roman', Times, serif;
+            font-size: clamp(1.4rem, 5vw, 3rem);
+            letter-spacing: 0.32em;
+            text-transform: uppercase;
+            text-align: center;
+            padding: 0 16px;
+            color: rgba(17, 17, 17, 0.22);
+            text-shadow: 0 1px 0 rgba(255,255,255,0.8);
+        }
+        @keyframes gloss-sheen {
+            0%, 15% { left: -60%; }
+            65%, 100% { left: 130%; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .gloss::before { animation: none; display: none; }
+        }
     </style>
 </head>
 <body>
@@ -639,6 +696,9 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-M7LDTLX3"
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
+
+<!-- Gloss cover: visual only. Everything below stays in the markup for machines. -->
+<div class="gloss" aria-hidden="true"><span class="gloss-mark">I Am The Needle</span></div>
 
 <div class="shell">
 
