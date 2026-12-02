@@ -35,6 +35,7 @@
             'html.np-on body { font-family: "Times New Roman", Times, Georgia, serif; line-height: 2.05; }',
             'html.np-on h1, html.np-on h2, html.np-on h3, html.np-on h4 { line-height: 1.7; }',
             'html.np-on .np-g, html.np-on .np-s { display: inline-block; padding-bottom: .34em; background-repeat: no-repeat; background-position: center bottom; background-size: 100% .2em; line-height: 1.15; text-indent: 0; }',
+            'html.np-on .np-w { white-space: nowrap; }',
             'html.np-on .np-s::before { content: "\\25C6"; color: #993c1d; font-size: .62em; margin-left: .1em; }',
             'html.np-on .np-s { min-width: .9em; }',
             'html:not(.np-on) .np-s { display: none; }',
@@ -62,35 +63,46 @@
         if (!LETTER.test(text)) return;
         var frag = document.createDocumentFragment();
         var plain = '';
-        var sum = 0, inWord = false;
+        var sum = 0, word = null;
 
+        // Each letter is an inline-block, so every letter boundary would be a soft
+        // wrap opportunity. Grouping a word's letters -- and its seal -- inside one
+        // `.np-w` span gives `white-space: nowrap` something exactly one word wide.
+        // The wrapper adds no text, so copying and screen readers are unaffected.
         function flushPlain() {
-            if (plain) { frag.appendChild(document.createTextNode(plain)); plain = ''; }
+            if (plain) { (word || frag).appendChild(document.createTextNode(plain)); plain = ''; }
         }
 
         for (var i = 0; i < text.length; i++) {
             var ch = text.charAt(i);
             if (LETTER.test(ch)) {
                 flushPlain();
+                if (!word) {
+                    word = document.createElement('span');
+                    word.className = 'np-w';
+                    frag.appendChild(word);
+                }
                 var v = ch.toLowerCase().charCodeAt(0) - 96;
                 var g = document.createElement('span');
                 g.className = 'np-g np' + v;
                 g.textContent = ch;
-                frag.appendChild(g);
-                sum += v; inWord = true;
+                word.appendChild(g);
+                sum += v;
             } else {
-                if (inWord && !/['’-]/.test(ch)) {
+                if (word && !/['’-]/.test(ch)) {
                     flushPlain();
-                    frag.appendChild(seal(sum));
-                    sum = 0; inWord = false;
+                    word.appendChild(seal(sum));
+                    word = null; sum = 0;
                 }
                 plain += ch;
             }
         }
-        if (inWord) {
+        if (word) {
             var next = node.nextSibling;
             var continues = next && next.nodeType === 3 && LETTER.test(next.nodeValue.charAt(0));
-            if (!continues) { flushPlain(); frag.appendChild(seal(sum)); }
+            // A word running across two text nodes cannot live in one wrapper, so each
+            // half keeps its own: the seal still defers to the node that ends the word.
+            if (!continues) { flushPlain(); word.appendChild(seal(sum)); }
         }
         flushPlain();
         node.parentNode.replaceChild(frag, node);
