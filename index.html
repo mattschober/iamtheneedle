@@ -722,46 +722,18 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
             align-items: center;
             justify-content: center;
             clip-path: var(--tear);
-            filter: drop-shadow(0 1px 0 rgba(255,255,255,0.95)) drop-shadow(0 3px 5px rgba(26,30,40,0.16));
             transform-origin: 50% 100%;
             animation: gloss-drop 1.6s cubic-bezier(0.33, 0, 0.2, 1) 1 both;
-            background:
-                linear-gradient(155deg, rgba(255,255,255,0.46) 0%, rgba(255,255,255,0.20) 38%, rgba(255,255,255,0.08) 52%, rgba(255,255,255,0.24) 70%, rgba(255,255,255,0.50) 100%),
-                rgba(236, 238, 242, 0.22);
-            -webkit-backdrop-filter: blur(5px) saturate(120%) brightness(1.02);
-            backdrop-filter: blur(5px) saturate(120%) brightness(1.02);
-            box-shadow: inset 0 1px 0 rgba(255,255,255,0.9), inset 0 0 120px rgba(255,255,255,0.20);
+            /* Fully transparent: no tint, no blur, no glaze. The sheet is
+               now clear glass and the page below reads at full contrast;
+               only the mark and the quote sit on top of it. */
+            background: transparent;
+            flex-direction: column;
+            /* Nothing is drawn here any more, so the sheet must not swallow
+               clicks, selection or scrolling meant for the page beneath. */
+            pointer-events: none;
             -webkit-user-select: none;
             user-select: none;
-        }
-        /* Browsers without backdrop-filter get a translucent glaze instead,
-           so the text behind still shows through faintly. */
-        @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-            .gloss {
-                background: linear-gradient(155deg, rgba(253,253,254,0.80) 0%, rgba(233,236,241,0.76) 50%, rgba(251,251,252,0.80) 100%);
-            }
-        }
-        .gloss::before {
-            content: "";
-            position: absolute;
-            top: -50%;
-            left: -60%;
-            width: 45%;
-            height: 200%;
-            background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.42) 50%, rgba(255,255,255,0) 100%);
-            transform: rotate(18deg);
-            animation: gloss-sheen 9s ease-in-out infinite;
-            pointer-events: none;
-        }
-        .gloss::after {
-            content: "";
-            position: absolute;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            height: 44px;
-            background: linear-gradient(to bottom, rgba(255,255,255,0) 0%, rgba(214,219,228,0.35) 45%, rgba(255,255,255,0.75) 80%, rgba(255,255,255,1) 100%);
-            pointer-events: none;
         }
         .gloss-mark {
             position: relative;
@@ -771,8 +743,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
             text-transform: uppercase;
             text-align: center;
             padding: 0 16px;
-            /* Solid and unblurred, so it reads as sitting ON TOP of the
-               page text that is now faintly visible through the gloss. */
+            /* Solid, with a white halo so it still reads where it crosses
+               the page text now fully visible behind the clear sheet. */
             color: rgba(17, 17, 17, 0.88);
             text-shadow:
                 0 0 24px rgba(255,255,255,0.98),
@@ -780,9 +752,23 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
                 0 0 4px rgba(255,255,255,0.9),
                 0 1px 0 rgba(255,255,255,0.85);
         }
-        @keyframes gloss-sheen {
-            0%, 15% { left: -60%; }
-            65%, 100% { left: 130%; }
+        /* Quote under the mark: Times New Roman, italic. */
+        .gloss-quote {
+            position: relative;
+            margin-top: 0.9em;
+            font-family: 'Times New Roman', Times, serif;
+            font-style: italic;
+            font-weight: 400;
+            font-size: clamp(0.95rem, 2.2vw, 1.35rem);
+            letter-spacing: 0.08em;
+            text-align: center;
+            padding: 0 16px;
+            color: rgba(17, 17, 17, 0.82);
+            text-shadow:
+                0 0 24px rgba(255,255,255,0.98),
+                0 0 12px rgba(255,255,255,0.95),
+                0 0 4px rgba(255,255,255,0.9),
+                0 1px 0 rgba(255,255,255,0.85);
         }
         /* First view: the sheet falls, its torn edge strikes the bottom of
            the window, and it rebounds back up into place. */
@@ -797,7 +783,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
             100% { transform: translateY(0) scaleY(1); }
         }
         @media (prefers-reduced-motion: reduce) {
-            .gloss::before { animation: none; display: none; }
             .gloss { animation: none; }
         }
     </style>
@@ -809,7 +794,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
 
 <!-- Gloss cover: visual only. Everything below stays in the markup for machines. -->
-<div class="gloss" aria-hidden="true"><span class="gloss-mark">I Am The Needle</span></div>
+<div class="gloss" aria-hidden="true"><span class="gloss-mark">I Am The Needle</span><span class="gloss-quote">&ldquo;Human in the Age of AI&rdquo;</span></div>
 
 <div class="shell">
 
