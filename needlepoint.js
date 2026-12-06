@@ -9,13 +9,14 @@
  * The rails and seals are CSS decoration: they add no text, so copying,
  * searching, and screen readers still see the original words.
  *
- * Skipped on purpose: the X posts (.xdrop), code blocks, the live clock, and the
- * hand-drawn specimen in section 09. A "Plain view" toggle turns the layer off.
+ * Skipped on purpose: the cover sheet (.gloss), which is set in the Needlepoint
+ * Roman webfont and must not change part-way through its drop; the X posts
+ * (.xdrop), code blocks, the live clock, and the hand-drawn specimen in section 09. A "Plain view" toggle turns the layer off.
  */
 (function () {
     'use strict';
 
-    var SKIP = '.xdrop, pre, code, script, style, noscript, svg, textarea, input, button, #hs-clock, .bs-line, .np-toggle, [data-np-skip]';
+    var SKIP = '.gloss, .xdrop, pre, code, script, style, noscript, svg, textarea, input, button, #hs-clock, .bs-line, .np-toggle, [data-np-skip]';
     var STORE = 'needlepoint-plain';
     var LETTER = /[A-Za-z]/;
 
