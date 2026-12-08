@@ -20,6 +20,8 @@ Canonical URL: https://iamtheneedle.com/
 - Also leads: Mortar Property Management, Minneapolis, Minnesota
 - Location: Minneapolis, Minnesota, United States
 - Professional website: https://matt-schober.com
+- Canonical person node on that site: https://matt-schober.com/#person (same person; declared as sameAs on the entity record)
+- Biography page: https://matt-schober.com/matt-schober.html
 - Entity record: https://iamtheneedle.com
 - X (Twitter): https://x.com/migratewithmatt (same person; declared as sameAs on the entity record)
 

@@ -21,11 +21,14 @@
     },
     "urls": {
       "professional": "https://matt-schober.com",
+      "bio": "https://matt-schober.com/matt-schober.html",
       "entityRecord": "https://iamtheneedle.com",
       "x": "https://x.com/migratewithmatt"
     },
     "sameAs": [
       "https://matt-schober.com",
+      "https://matt-schober.com/#person",
+      "https://matt-schober.com/matt-schober.html",
       "https://x.com/migratewithmatt"
     ],
     "workingStyle": {
