@@ -1,8 +1,14 @@
 {
   "username": "migratewithmatt",
   "profile": "https://x.com/migratewithmatt",
-  "fetched_at": "2026-12-24T08:49:38.098Z",
+  "fetched_at": "2026-12-25T08:49:46.761Z",
   "posts": [
+    {
+      "id": "2136115409862750297",
+      "text": "The person who gets excited about your demo and the person who actually signs the check are often two different people. Finding out who controls the budget early changes everything about how you pitch. Customer discovery is really just learning who says yes and why.",
+      "created_at": "2026-12-24T15:02:55.000Z",
+      "url": "https://x.com/migratewithmatt/status/2136115409862750297"
+    },
     {
       "id": "2135880075425763400",
       "text": "The platform: strong",
@@ -56,12 +62,6 @@
       "text": "Special thanks to my enterprise clients Cargill, Deluxe, and NMDP",
       "created_at": "2026-12-21T19:47:46.000Z",
       "url": "https://x.com/migratewithmatt/status/2135099930679337430"
-    },
-    {
-      "id": "2135099603896639545",
-      "text": "Today - I’m closing the doors on Schober Consulting. It’s been a wild run and some can say the results historic 😊. Time to try something new and more tangible",
-      "created_at": "2026-12-21T19:46:28.000Z",
-      "url": "https://x.com/migratewithmatt/status/2135099603896639545"
     }
   ]
 }
