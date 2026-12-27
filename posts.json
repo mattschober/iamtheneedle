@@ -1,8 +1,14 @@
 {
   "username": "migratewithmatt",
   "profile": "https://x.com/migratewithmatt",
-  "fetched_at": "2026-12-26T08:50:01.895Z",
+  "fetched_at": "2026-12-27T08:50:01.007Z",
   "posts": [
+    {
+      "id": "2136810897163116808",
+      "text": "Watched a researcher demo her prototype twice yesterday. First run, six minutes on the physics. Second run, she opened with the problem it solves and a customer finished her sentence for her. Same device, same person. She just learned who she was talking to.",
+      "created_at": "2026-12-26T13:06:32.000Z",
+      "url": "https://x.com/migratewithmatt/status/2136810897163116808"
+    },
     {
       "id": "2136643726659264642",
       "text": "Schober Consulting LLC is closed, looking forward to new adventures!",
@@ -56,12 +62,6 @@
       "text": "Happy Holidays yall! Need some repair work on the Tesla ⚡️",
       "created_at": "2026-12-23T14:01:38.000Z",
       "url": "https://x.com/migratewithmatt/status/2135737601017463111"
-    },
-    {
-      "id": "2135662450204975363",
-      "text": "📱 https://puppypalspark.com is our lone traffic driver: +160% views in 30 days, mobile sessions up a wild 1,550%. The catch? 13 of 19 sessions are mobile but conversions sit at zero. Next move: mobile-optimize the booking flow before that surge slips away. #Analytics",
-      "created_at": "2026-12-23T09:03:01.000Z",
-      "url": "https://x.com/migratewithmatt/status/2135662450204975363"
     }
   ]
 }
