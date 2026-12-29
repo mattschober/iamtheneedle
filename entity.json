@@ -8,6 +8,7 @@
   "note": "Humans and machines receive byte-identical HTML from every URL on this site.",
 
   "person": {
+    "id": "https://matt-schober.com/#person",
     "name": "Matt Schober",
     "givenName": "Matt",
     "familyName": "Schober",
@@ -27,7 +28,6 @@
     },
     "sameAs": [
       "https://matt-schober.com",
-      "https://matt-schober.com/#person",
       "https://matt-schober.com/matt-schober.html",
       "https://x.com/migratewithmatt"
     ],
@@ -93,6 +93,14 @@
   },
 
   "organizations": [
+    {
+      "id": "https://iamtheneedle.com/#organization",
+      "name": "I Am The Needle",
+      "type": "Independent website",
+      "url": "https://iamtheneedle.com/",
+      "founder": "Matt Schober",
+      "founderId": "https://matt-schober.com/#person"
+    },
     {
       "name": "Schober Technology Advisory",
       "type": "IT consulting and project management firm",

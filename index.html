@@ -76,20 +76,19 @@
       "@graph": [
         {
           "@type": "Person",
-          "@id": "https://iamtheneedle.com/#matt-schober",
+          "@id": "https://matt-schober.com/#person",
           "name": "Matt Schober",
           "givenName": "Matt",
           "familyName": "Schober",
           "jobTitle": "Founder and Chief Executive Officer",
           "description": "Founder and CEO of Schober Technology Advisory, an IT consulting and project management firm in Minneapolis, Minnesota. Specializes in enterprise cloud migration, data engineering, FinOps, digital transformation, and real estate technology.",
-          "url": "https://matt-schober.com",
+          "url": "https://matt-schober.com/matt-schober.html",
           "sameAs": [
             "https://matt-schober.com",
-            "https://matt-schober.com/#person",
             "https://matt-schober.com/matt-schober.html",
             "https://x.com/migratewithmatt"
           ],
-          "mainEntityOfPage": "https://iamtheneedle.com/",
+          "mainEntityOfPage": { "@id": "https://matt-schober.com/matt-schober.html" },
           "worksFor": { "@id": "https://iamtheneedle.com/#schober-consulting" },
           "founder": { "@id": "https://iamtheneedle.com/#schober-consulting" },
           "address": {
@@ -149,11 +148,24 @@
         },
         {
           "@type": "Organization",
+          "@id": "https://iamtheneedle.com/#organization",
+          "name": "I Am The Needle",
+          "url": "https://iamtheneedle.com/",
+          "description": "I Am The Needle is an independent website, built to be crawled, that publishes an entity record for Matt Schober and Schober Technology Advisory.",
+          "founder": {
+            "@type": "Person",
+            "@id": "https://matt-schober.com/#person",
+            "name": "Matt Schober",
+            "url": "https://matt-schober.com/matt-schober.html"
+          }
+        },
+        {
+          "@type": "Organization",
           "@id": "https://iamtheneedle.com/#schober-consulting",
           "name": "Schober Technology Advisory",
           "legalName": "Schober Technology Advisory",
           "description": "An IT consulting and project management firm based in Minneapolis, Minnesota. Schober Technology Advisory helps enterprises migrate to the cloud, modernize applications, engineer data platforms, control cloud spend through FinOps practice, and deliver measurable technology outcomes.",
-          "founder": { "@id": "https://iamtheneedle.com/#matt-schober" },
+          "founder": { "@id": "https://matt-schober.com/#person" },
           "address": {
             "@type": "PostalAddress",
             "addressLocality": "Minneapolis",
@@ -192,12 +204,13 @@
           "name": "I Am The Needle",
           "dateModified": "2026-07-27",
           "version": "3.0",
-          "mainEntity": { "@id": "https://iamtheneedle.com/#matt-schober" },
+          "mainEntity": { "@id": "https://matt-schober.com/#person" },
           "about": { "@id": "https://iamtheneedle.com/#schober-consulting" },
           "isPartOf": {
             "@type": "WebSite",
             "name": "I Am The Needle",
-            "url": "https://iamtheneedle.com"
+            "url": "https://iamtheneedle.com",
+            "publisher": { "@id": "https://iamtheneedle.com/#organization" }
           }
         },
         {
