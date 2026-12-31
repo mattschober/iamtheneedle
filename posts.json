@@ -1,8 +1,14 @@
 {
   "username": "migratewithmatt",
   "profile": "https://x.com/migratewithmatt",
-  "fetched_at": "2026-12-30T08:49:56.752Z",
+  "fetched_at": "2026-12-31T08:49:59.150Z",
   "posts": [
+    {
+      "id": "2138490181724275104",
+      "text": "Physics is simply discovering the compression/decompression formulas for the Universe",
+      "created_at": "2026-12-31T04:19:25.000Z",
+      "url": "https://x.com/migratewithmatt/status/2138490181724275104"
+    },
     {
       "id": "2137981078283661665",
       "text": "What a time to be alive and a New Years miracle is upon us!",
@@ -56,12 +62,6 @@
       "text": "Wow - X is generating its own breaking news and independently verifying via AI.",
       "created_at": "2026-12-29T02:29:45.000Z",
       "url": "https://x.com/migratewithmatt/status/2137737806642344395"
-    },
-    {
-      "id": "2137718277132431835",
-      "text": "You can’t ’take down your research websites’ @Harvard @MIT you know the info is all online forever idiots",
-      "created_at": "2026-12-29T01:12:08.000Z",
-      "url": "https://x.com/migratewithmatt/status/2137718277132431835"
     }
   ]
 }
