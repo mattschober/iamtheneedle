@@ -1,8 +1,32 @@
 {
   "username": "migratewithmatt",
   "profile": "https://x.com/migratewithmatt",
-  "fetched_at": "2026-12-31T08:49:59.150Z",
+  "fetched_at": "2027-01-01T08:49:54.239Z",
   "posts": [
+    {
+      "id": "2138763443461386627",
+      "text": "The platform is strong 💪 ❤️❤️❤️",
+      "created_at": "2026-12-31T22:25:15.000Z",
+      "url": "https://x.com/migratewithmatt/status/2138763443461386627"
+    },
+    {
+      "id": "2138754649477792139",
+      "text": "This upcoming new year more than ever - I am thankful for Saint Paul, MN.",
+      "created_at": "2026-12-31T21:50:19.000Z",
+      "url": "https://x.com/migratewithmatt/status/2138754649477792139"
+    },
+    {
+      "id": "2138747305377354041",
+      "text": "I am critical thinking in times of great great disruption",
+      "created_at": "2026-12-31T21:21:08.000Z",
+      "url": "https://x.com/migratewithmatt/status/2138747305377354041"
+    },
+    {
+      "id": "2138652193192346023",
+      "text": "Your first pilot customer isn't buying your technology. They're buying a small, bounded answer to a problem they already have a budget for. Scope it narrow enough to say yes to in a week, deliver, then expand. A paid pilot teaches you more than ten free demos ever will.",
+      "created_at": "2026-12-31T15:03:11.000Z",
+      "url": "https://x.com/migratewithmatt/status/2138652193192346023"
+    },
     {
       "id": "2138490181724275104",
       "text": "Physics is simply discovering the compression/decompression formulas for the Universe",
@@ -38,30 +62,6 @@
       "text": "A team ran their first pilot expecting the customer to care about speed. Six weeks in, the customer was mostly using the audit log nobody thought mattered. They rebuilt the pitch around it. A pilot isn't proof you were right. It's how you find out what you're actually selling.",
       "created_at": "2026-12-29T13:07:54.000Z",
       "url": "https://x.com/migratewithmatt/status/2137898404667605268"
-    },
-    {
-      "id": "2137753036290166931",
-      "text": "Hmmm 💣 https://twitter.com/thecrimson/status/2137737305267794051",
-      "created_at": "2026-12-29T03:30:16.000Z",
-      "url": "https://x.com/migratewithmatt/status/2137753036290166931"
-    },
-    {
-      "id": "2137738767335043385",
-      "text": "Effectively calling bullshit on major academic institutions 😳",
-      "created_at": "2026-12-29T02:33:34.000Z",
-      "url": "https://x.com/migratewithmatt/status/2137738767335043385"
-    },
-    {
-      "id": "2137737978734596165",
-      "text": "#truth #freespeech",
-      "created_at": "2026-12-29T02:30:26.000Z",
-      "url": "https://x.com/migratewithmatt/status/2137737978734596165"
-    },
-    {
-      "id": "2137737806642344395",
-      "text": "Wow - X is generating its own breaking news and independently verifying via AI.",
-      "created_at": "2026-12-29T02:29:45.000Z",
-      "url": "https://x.com/migratewithmatt/status/2137737806642344395"
     }
   ]
 }
